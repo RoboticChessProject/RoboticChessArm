@@ -1,0 +1,2 @@
+#TheVision
+Currently we are working on the vision of the camera, how it will detect pieces, moves and occupancy. Initially we have used a regurlar chess board PNG. Later we will move on with the real piece detection.
