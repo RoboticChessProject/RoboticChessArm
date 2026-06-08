@@ -4,19 +4,20 @@ import numpy as np
 # Load chessboard image
 img = cv2.imread(r"E:\project Chess Hand\boarddd.jpg")
 
+# Copy image
 display = img.copy()
 
-# Get image size
+# Get image dimensions
 height, width = img.shape[:2]
 
-# Square size
+# Divide board
 square_w = width // 8
 square_h = height // 8
 
 # Store board state
 board_state = {}
 
-# Loop through all 64 squares
+# Loop through board
 for row in range(8):
     for col in range(8):
 
@@ -36,10 +37,10 @@ for row in range(8):
         # Average brightness
         brightness = np.mean(gray)
 
-        # Chess notation
+        # Create chess notation
         label = chr(65 + col) + str(8 - row)
 
-        # Occupancy logic
+        # TEMPORARY occupancy logic
         if row in [0,1,6,7]:
             status = "Occupied"
         else:
@@ -51,7 +52,7 @@ for row in range(8):
         # Print result
         print(label, "=", status)
 
-        # Draw board squares
+        # Draw square
         cv2.rectangle(
             display,
             (x1, y1),
@@ -60,26 +61,27 @@ for row in range(8):
             2
         )
 
-        # Draw labels
+        # Draw label
         cv2.putText(
             display,
             label,
-            (x1 + 15, y1 + 40),
+            (x1 + 10, y1 + 35),
             cv2.FONT_HERSHEY_SIMPLEX,
-            0.7,
+            0.6,
             (255,0,0),
             2
         )
 
-# Resize for display
+# Resize image
 small = cv2.resize(display, (800,800))
 
-# Show image
+# Show result
 cv2.imshow("Occupancy Detection", small)
 
 cv2.waitKey(0)
+
 cv2.destroyAllWindows()
 
-# Print final board dictionary
+# Print final dictionary
 print("\nBoard State:")
 print(board_state)
