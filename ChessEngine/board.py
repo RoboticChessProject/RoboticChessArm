@@ -96,8 +96,9 @@ class ChessBoard():
                 pygame.draw.rect(screen, color, pygame.Rect(col * SQUARE_SIZE, row * SQUARE_SIZE, SQUARE_SIZE, SQUARE_SIZE))
 
         pygame.display.flip()
-       # if self.selected_piece_position:
-           # pygame.draw.rect(screen, YELLOW, (self.selected_piece_position[1] * SQUARE_SIZE, self.selected_piece_position[0] * SQUARE_SIZE, SQUARE_SIZE, SQUARE_SIZE))
+        #if self.selected_piece_position:
+            #pygame.draw.rect(screen, YELLOW, (self.selected_piece_position[1] * SQUARE_SIZE, self.selected_piece_position[0] * SQUARE_SIZE, SQUARE_SIZE, SQUARE_SIZE))
+
 
 class Player():
     def __init__(self, color):
