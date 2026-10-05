@@ -1,6 +1,15 @@
 # This program is the brain of the chess engine
 from controller import sendToRobot
 
+PIECE_VALUES  = {
+    "Pawn": 1,
+    "Knight": 3,
+    "Bishop": 3,
+    "Rook": 5,
+    "Queen": 9,
+    "King": 1000
+}
+
 class ChessEngine:
     def __init__(self, board):
         self.board = board
