@@ -12,7 +12,7 @@ def main():
     chess_board = ChessBoard()
 
     chess_board.create_board()
-    chess_board.draw()
+    chess_board.drawBoard()
 
     running = True
 
