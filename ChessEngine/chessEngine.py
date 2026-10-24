@@ -1,6 +1,8 @@
 # This program is the brain of the chess engine
 from controller import sendToRobot
 
+import chess # Using this for now to test the chess engine, but will eventually be replaced with our own implementation
+# Do pip install chess to use this library
 PIECE_VALUES  = {
     "Pawn": 1,
     "Knight": 3,
@@ -12,7 +14,7 @@ PIECE_VALUES  = {
 
 class ChessEngine:
     def __init__(self, board):
-        self.board = board
+        self.board = chess.Board() # Change to board when hooking up our own board implementation
 
     def start(self):
         # Main loop for the chess engine
@@ -30,3 +32,5 @@ class ChessEngine:
         # Placeholder for move calculation logic
         # This should implement your chess engine's algorithm to determine the best move
         return "e2e4"  # Example move (pawn from e2 to e4)
+    
+    

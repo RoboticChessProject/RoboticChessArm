@@ -20,9 +20,9 @@ SQUARE_SIZE = 100
 
 # Chess piece class
 class ChessPiece():
-    def __init__(self, color, piece_type, image):
+    def __init__(self, color, pieceType, image):
         self.color = color
-        self.piece_type = piece_type
+        self.pieceType = pieceType
         # Load the image for the piece based on its type and color
         self.image = pygame.image.load(image)
         self.image = pygame.transform.scale(self.image, (SQUARE_SIZE, SQUARE_SIZE))  # Scale image to fit square
@@ -87,7 +87,7 @@ class ChessBoard():
 
         return board
 
-    def draw(self):
+    def drawBoard(self):
         # Draw the chessboard and pieces
         colors = [pygame.Color("white"), pygame.Color("gray")]
         for row in range(8):
@@ -96,8 +96,18 @@ class ChessBoard():
                 pygame.draw.rect(screen, color, pygame.Rect(col * SQUARE_SIZE, row * SQUARE_SIZE, SQUARE_SIZE, SQUARE_SIZE))
 
         pygame.display.flip()
-        #if self.selected_piece_position:
-            #pygame.draw.rect(screen, YELLOW, (self.selected_piece_position[1] * SQUARE_SIZE, self.selected_piece_position[0] * SQUARE_SIZE, SQUARE_SIZE, SQUARE_SIZE))
+        
+    def getValidMoves(self, piece, row, col):
+        moves = []
+        if piece.pieceType == "pawn":
+            direction = -1 if piece.color == "white" else 1 # Moves up for white, down for black
+            if 0 <= row + direction < 8 and self.board[row + direction][col] is None:
+                moves.append((row + direction, col))
+                if (piece.color == "white" and row == 6) or (piece.color == "black" and row == 1):
+                    if self.board[row + 2 * direction][col] is None:
+                        moves.append((row + 2 * direction, col))
+
+
 
 
 class Player():
